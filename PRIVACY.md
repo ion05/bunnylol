@@ -49,12 +49,19 @@ permission: the toolbar popup (`src/popup/popup.ts`), the omnibox keyword
 (`src/background.ts`), and the welcome tab shown once on install
 (`src/lib/install.ts`). Neither call can read a tab, only point one at a URL.
 
-The one content script is `src/content/amazon-goodreads.ts`, injected only on
-`amazon.com` product pages. It reads the page locally to find a labelled ISBN
+There are two content scripts. The first, `src/content/amazon-goodreads.ts`, is
+injected only on `amazon.com` pages and acts only on product pages. It reads the page locally to find a labelled ISBN
 (or a JSON-LD `isbn`) and, when it finds one, draws a button. Clicking that
 button navigates your tab to Goodreads. The ISBN never leaves the browser
 except as the path of that navigation you started. Pages without an ISBN are
-untouched. No other site is injected into.
+untouched.
+
+The second, `src/content/goodreads-amazon.ts`, is injected only on
+`www.goodreads.com` and acts only on book pages (`/book/show/…`). It reads the
+book's ISBN or ASIN from the page's own JSON, or failing that its title and
+author, and draws a button. Clicking it navigates your tab to that book on
+Amazon, or to an Amazon book search for the title and author. Nothing leaves the
+browser except as that navigation. No other site is injected into.
 
 ### Shortcut suggestions (opt-in)
 

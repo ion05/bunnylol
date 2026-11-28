@@ -58,11 +58,14 @@ src/lib/draft.ts        What the edit form edits, and the pure parsing around it
 src/lib/text.ts         String helpers every surface shares
 src/lib/url.ts          Small URL helpers
 src/lib/amazon-book.ts  Amazon product HTML → ISBN (or ASIN) → Goodreads URL. Pure.
+src/lib/goodreads-book.ts Goodreads page JSON → ISBN / ASIN → Amazon URL, else a title search. Pure.
 src/lib/suggest.ts      `suggestShortcuts`: visited pages → ranked keyword suggestions. Pure.
 src/lib/history.ts      The only `chrome.history` caller: optional-permission check, request, read
 src/lib/install.ts      The onInstalled branch: starter pick, rule sync, welcome tab
 src/background.ts       MV3 service worker: listener registration, rule sync, omnibox
-src/content/            Isolated-world content scripts. `amazon-goodreads.ts` is IIFE-bundled.
+src/content/            Isolated-world content scripts. `amazon-goodreads.ts` and
+                        `goodreads-amazon.ts` are each IIFE-bundled; `book-button.ts` is their shared
+                        shadow-DOM button.
 src/go/go.ts            Dispatch page: resolves and navigates
 src/ui/dom.ts           `el` / `mark` / `nextId`: the element builders every surface shares
 src/options/            Shortcut manager UI (below)

@@ -22,7 +22,7 @@ It is an independent, unofficial project, inspired by an internal tool at Meta c
 Manifest V3. 93 shortcuts ship across 180 keywords, and every one of them can be renamed, re-keyed,
 moved, switched off or deleted. No runtime dependencies, no network requests of its own, and nothing
 leaves your machine. On Amazon.com book pages a content script reads the ISBN locally to offer a
-Goodreads button. See [PRIVACY.md](PRIVACY.md).
+Goodreads button, and on Goodreads book pages another offers the way back to Amazon. See [PRIVACY.md](PRIVACY.md).
 
 ## A look inside
 
@@ -43,6 +43,10 @@ On an Amazon.com book page, **View on Goodreads** sits under the title and opens
 the same book on Goodreads from its ISBN. No ISBN, no button.
 
 ![View on Goodreads button on an Amazon book page](docs/images/amazon-goodreads-button.png)
+
+The reverse sits under the title of a Goodreads book page: **View on Amazon** opens that edition
+from its ISBN or ASIN, and when Goodreads lists neither it becomes **Search on Amazon**, a Books
+search for the title and author.
 
 **Suggest shortcuts** (opt-in) looks at the sites you visit most and offers a keyword for each one
 no shortcut reaches yet: a card on the Shortcuts page, and up to three rows in the toolbar popup
