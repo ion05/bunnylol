@@ -18,36 +18,52 @@ function stripCrossorigin(): Plugin {
 }
 
 /**
- * Manifest content scripts are classic scripts, not ES modules, so the Amazon
- * Goodreads entry cannot share the main build's `format: 'es'`. A second Vite
- * build in `closeBundle` emits one IIFE next to the rest of `dist/`.
+ * Manifest content scripts are classic scripts, not ES modules, so the two book
+ * buttons cannot share the main build's `format: 'es'`. A second Vite
+ * build in `closeBundle` emits one IIFE per script next to the rest of `dist/`.
  */
 function contentScripts(): Plugin {
+  const entries = [
+    {
+      input: 'src/content/amazon-goodreads.ts',
+      file: 'amazon-goodreads.js',
+      name: 'bunnylolAmazonGoodreads',
+    },
+    {
+      input: 'src/content/goodreads-amazon.ts',
+      file: 'goodreads-amazon.js',
+      name: 'bunnylolGoodreadsAmazon',
+    },
+  ];
   return {
     name: 'bunnylol:content-scripts',
     apply: 'build',
     async closeBundle() {
-      await build({
-        configFile: false,
-        publicDir: false,
-        logLevel: 'warn',
-        build: {
-          emptyOutDir: false,
-          outDir: 'dist',
-          target: 'es2022',
-          minify: false,
-          sourcemap: true,
-          rollupOptions: {
-            input: 'src/content/amazon-goodreads.ts',
-            output: {
-              format: 'iife',
-              name: 'bunnylolAmazonGoodreads',
-              entryFileNames: 'amazon-goodreads.js',
-              inlineDynamicImports: true,
+      // One build per entry: an IIFE cannot share chunks, so each script
+      // inlines what it imports and stands alone in `dist/`.
+      for (const entry of entries) {
+        await build({
+          configFile: false,
+          publicDir: false,
+          logLevel: 'warn',
+          build: {
+            emptyOutDir: false,
+            outDir: 'dist',
+            target: 'es2022',
+            minify: false,
+            sourcemap: true,
+            rollupOptions: {
+              input: entry.input,
+              output: {
+                format: 'iife',
+                name: entry.name,
+                entryFileNames: entry.file,
+                inlineDynamicImports: true,
+              },
             },
           },
-        },
-      });
+        });
+      }
     },
   };
 }

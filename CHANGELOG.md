@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **View on Amazon** on Goodreads book pages, the reverse of View on Goodreads. It opens the
+  edition from its ISBN or ASIN, and becomes **Search on Amazon** (title + author, Books) when
+  Goodreads lists neither.
+
 ## [1.2.0] - 2026-11-06
 
 ### Fixed
