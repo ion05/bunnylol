@@ -18,8 +18,8 @@ function stripCrossorigin(): Plugin {
 }
 
 /**
- * Manifest content scripts are classic scripts, not ES modules, so the two book
- * buttons cannot share the main build's `format: 'es'`. A second Vite
+ * Manifest content scripts are classic scripts, not ES modules, so the content
+ * scripts cannot share the main build's `format: 'es'`. A second Vite
  * build in `closeBundle` emits one IIFE per script next to the rest of `dist/`.
  */
 function contentScripts(): Plugin {
@@ -33,6 +33,11 @@ function contentScripts(): Plugin {
       input: 'src/content/goodreads-amazon.ts',
       file: 'goodreads-amazon.js',
       name: 'bunnylolGoodreadsAmazon',
+    },
+    {
+      input: 'src/content/calendar-blur.ts',
+      file: 'calendar-blur.js',
+      name: 'bunnylolCalendarBlur',
     },
   ];
   return {

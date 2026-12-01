@@ -49,6 +49,11 @@
       "matches": ["https://www.goodreads.com/*"],
       "js": ["goodreads-amazon.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://calendar.google.com/*"],
+      "js": ["calendar-blur.js"],
+      "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [

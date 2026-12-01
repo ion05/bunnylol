@@ -10,7 +10,7 @@
  * is not on the page, and Inter is not loaded there either. The sand fill and
  * dark label are the brand pair that already meets contrast on a white page.
  */
-const SHADOW_CSS = `
+export const SHADOW_CSS = `
 :host { all: initial; }
 .wrap { display: block; margin: 8px 0 12px; }
 button {

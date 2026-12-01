@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Blur event details** on Google Calendar: a button that blurs event titles, locations and
+  guests but keeps their times, for sharing a screenshot of your availability.
+
 ## [1.3.0] - 2026-11-28
 
 ### Added
