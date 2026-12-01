@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-01
+
+### Added
+
+- **Blur event details** on Google Calendar: a button that blurs event titles, locations and
+  guests but keeps their times, for sharing a screenshot of your availability.
+
 ## [1.3.0] - 2026-11-28
 
 ### Added
@@ -157,7 +164,8 @@ written against, which is why it has no link below.
   `declarativeNetRequest`, a shortcut manager (options page), a toolbar
   popup, and an omnibox keyword (`bl`).
 
-[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/ion05/bunnylol/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/ion05/bunnylol/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ion05/bunnylol/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ion05/bunnylol/releases/tag/v1.1.0
