@@ -1,0 +1,110 @@
+/**
+ * Ask Claude about an X post: the prompt and the claude.ai URL behind the
+ * Claude button that `src/content/x-claude.ts` puts on every post.
+ *
+ * Pure: post data in, a string out. The content script reads the post off the
+ * page; nothing here touches the DOM.
+ *
+ * Claude usually cannot open an x.com link (X answers fetchers with a login
+ * wall), so the prompt carries the post's own words and author as well as the
+ * link. The link is there so Claude can cite it and search around it.
+ */
+
+export interface XPost {
+  /** The canonical `https://x.com/<handle>/status/<id>` link. */
+  url: string;
+  /** `@handle`, when the page shows one. */
+  handle: string | null;
+  /** The display name next to the handle. */
+  name: string | null;
+  /** The post's text, as shown. Empty for a media-only post. */
+  text: string;
+  /** The text of a quoted post, when there is one. */
+  quoted: string | null;
+}
+
+export interface ClaudeAction {
+  id: string;
+  label: string;
+  /** What is asked of Claude, ahead of the post itself. */
+  ask: string;
+}
+
+export const CLAUDE_ACTIONS: readonly ClaudeAction[] = [
+  {
+    id: 'fact-check',
+    label: 'Fact check this',
+    ask: 'Fact check this post. Search the web for primary sources, say which claims hold up, which are wrong or misleading, and which cannot be verified, and cite your sources.',
+  },
+  {
+    id: 'context',
+    label: 'Give me more context',
+    ask: 'Give me more context on this post: who is posting it, what it is responding to, the background I need, and anything important it leaves out. Search the web where it helps.',
+  },
+  {
+    id: 'explain',
+    label: 'Explain this simply',
+    ask: 'Explain this post simply. Define any jargon, references or in-jokes, and tell me why people care about it.',
+  },
+  {
+    id: 'other-side',
+    label: 'Show me the other side',
+    ask: 'Give me the strongest case against what this post says, then tell me which side you think the evidence favours and why.',
+  },
+];
+
+/**
+ * claude.ai/new prefills the composer from `q`. The whole prompt rides in the
+ * URL, so a very long post is cut rather than risking a URL the server refuses.
+ */
+const MAX_POST_CHARS = 4000;
+
+const STATUS_PATH_RE = /^\/([A-Za-z0-9_]{1,15})\/status\/(\d+)/;
+
+/**
+ * A post permalink from any href X uses for one (`/user/status/123`,
+ * `/user/status/123/photo/1`, absolute or relative, twitter.com or x.com),
+ * normalised to `https://x.com/user/status/123`. Null for anything else.
+ */
+export function postUrlFromHref(href: string): string | null {
+  let path: string;
+  try {
+    const url = new URL(href, 'https://x.com');
+    if (!/^(?:www\.|mobile\.)?(?:x|twitter)\.com$/.test(url.hostname)) return null;
+    path = url.pathname;
+  } catch {
+    return null;
+  }
+  const match = STATUS_PATH_RE.exec(path);
+  if (!match) return null;
+  return `https://x.com/${match[1]}/status/${match[2]}`;
+}
+
+function clip(text: string): string {
+  const clean = text.trim();
+  return clean.length > MAX_POST_CHARS ? `${clean.slice(0, MAX_POST_CHARS)}…` : clean;
+}
+
+/** The prompt for one action, or for a question the user typed. */
+export function buildClaudePrompt(post: XPost, ask: string): string {
+  const author = [post.name, post.handle].filter(Boolean).join(' ');
+  const lines = [ask.trim(), '', `Post: ${post.url}`];
+  if (author) lines.push(`Author: ${author}`);
+  lines.push('', 'Text:', post.text.trim() ? quote(clip(post.text)) : '> (no text, media only)');
+  if (post.quoted?.trim()) {
+    lines.push('', 'Quoting:', quote(clip(post.quoted)));
+  }
+  return lines.join('\n');
+}
+
+function quote(text: string): string {
+  return text
+    .split('\n')
+    .map((line) => `> ${line}`)
+    .join('\n');
+}
+
+/** The claude.ai URL that opens a new chat with `prompt` in it. */
+export function claudeUrl(prompt: string): string {
+  return `https://claude.ai/new?q=${encodeURIComponent(prompt)}`;
+}
