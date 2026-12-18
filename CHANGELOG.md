@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-18
+
+### Fixed
+
+- **Ask Claude** on X now uses the real Claude logo, and lines up with X's own Grok, Bookmark and
+  Share icons: same icon size, same vertical centre, same spacing.
+
 ## [1.5.0] - 2026-12-18
 
 ### Added
@@ -167,7 +174,8 @@ written against, which is why it has no link below.
   `declarativeNetRequest`, a shortcut manager (options page), a toolbar
   popup, and an omnibox keyword (`bl`).
 
-[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/ion05/bunnylol/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ion05/bunnylol/compare/v1.3.0...v1.5.0
 [1.3.0]: https://github.com/ion05/bunnylol/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ion05/bunnylol/compare/v1.1.0...v1.2.0
