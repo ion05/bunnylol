@@ -49,7 +49,7 @@ permission: the toolbar popup (`src/popup/popup.ts`), the omnibox keyword
 (`src/background.ts`), and the welcome tab shown once on install
 (`src/lib/install.ts`). Neither call can read a tab, only point one at a URL.
 
-There are two content scripts. The first, `src/content/amazon-goodreads.ts`, is
+There are three content scripts. The first, `src/content/amazon-goodreads.ts`, is
 injected only on `amazon.com` pages and acts only on product pages. It reads the page locally to find a labelled ISBN
 (or a JSON-LD `isbn`) and, when it finds one, draws a button. Clicking that
 button navigates your tab to Goodreads. The ISBN never leaves the browser
@@ -61,7 +61,15 @@ The second, `src/content/goodreads-amazon.ts`, is injected only on
 book's ISBN or ASIN from the page's own JSON, or failing that its title and
 author, and draws a button. Clicking it navigates your tab to that book on
 Amazon, or to an Amazon book search for the title and author. Nothing leaves the
-browser except as that navigation. No other site is injected into.
+browser except as that navigation.
+
+The third, `src/content/x-claude.ts`, is injected only on `x.com` and
+`twitter.com`. It draws an **Ask Claude** button on each post and reads
+nothing until you click it. When you then pick a question, it reads that one
+post's link, author and text from the page and opens a new `claude.ai` tab with
+them in the address (`claude.ai/new?q=…`). That tab, which you started, is the
+only way the post leaves the browser, and it goes to claude.ai under your own
+account. No other site is injected into.
 
 ### Shortcut suggestions (opt-in)
 
