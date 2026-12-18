@@ -34,6 +34,11 @@ function contentScripts(): Plugin {
       file: 'goodreads-amazon.js',
       name: 'bunnylolGoodreadsAmazon',
     },
+    {
+      input: 'src/content/x-claude.ts',
+      file: 'x-claude.js',
+      name: 'bunnylolXClaude',
+    },
   ];
   return {
     name: 'bunnylol:content-scripts',
