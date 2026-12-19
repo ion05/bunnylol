@@ -11,6 +11,7 @@ import {
   chatgptHandoff,
   chatgptUrl,
   claudeUrl,
+  isMainPost,
   postUrlFromHref,
 } from '../src/lib/x-post';
 
@@ -91,3 +92,25 @@ function at0() {
   if (!first) throw new Error('no actions');
   return first;
 }
+
+describe('isMainPost', () => {
+  const post = 'https://x.com/jack/status/20';
+  const reply = 'https://x.com/someone/status/21';
+  const no = () => false;
+  const yes = () => true;
+
+  it('on a post page, keeps only the open post, not the replies or the thread above', () => {
+    expect(isMainPost(post, 'https://x.com/jack/status/20', no)).toBe(true);
+    expect(isMainPost(post, 'https://x.com/Jack/status/20/photo/1', no)).toBe(true);
+    expect(isMainPost(reply, 'https://x.com/jack/status/20', no)).toBe(false);
+    expect(isMainPost('https://x.com/jack/status/19', 'https://x.com/jack/status/20', no)).toBe(
+      false,
+    );
+  });
+
+  it('elsewhere, keeps every post X does not mark as a reply', () => {
+    expect(isMainPost(post, 'https://x.com/home', no)).toBe(true);
+    expect(isMainPost(reply, 'https://x.com/search?q=jack', yes)).toBe(false);
+    expect(isMainPost(reply, 'https://x.com/someone/with_replies', yes)).toBe(false);
+  });
+});

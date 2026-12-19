@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-19
+
+### Changed
+
+- The **Ask Claude** and **Ask ChatGPT** buttons now sit on main posts only. On a post's own page
+  just the open post has them, not the replies under it or the thread above it; on the timeline,
+  profiles and search, posts X marks "Replying to" go without.
+
 ## [1.6.1] - 2026-12-19
 
 ### Fixed
@@ -197,7 +205,8 @@ written against, which is why it has no link below.
   `declarativeNetRequest`, a shortcut manager (options page), a toolbar
   popup, and an omnibox keyword (`bl`).
 
-[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/ion05/bunnylol/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/ion05/bunnylol/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/ion05/bunnylol/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/ion05/bunnylol/compare/v1.5.0...v1.5.1

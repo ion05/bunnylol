@@ -83,6 +83,28 @@ export function postUrlFromHref(href: string): string | null {
   return `https://x.com/${match[1]}/status/${match[2]}`;
 }
 
+/** The numeric id at the end of a post link, or null. */
+function statusId(url: string | null): string | null {
+  return url ? (STATUS_PATH_RE.exec(new URL(url).pathname)?.[2] ?? null) : null;
+}
+
+/**
+ * Whether a post gets the Ask buttons. Only main posts do, never replies:
+ * on a post's own page that is the open post alone, so the replies under it and
+ * the thread above it go without; anywhere else (home, a profile, search) it is
+ * every post X does not mark as a reply.
+ *
+ * @param postUrl  the post's own permalink, from `postUrlFromHref`
+ * @param pageHref the page address
+ * @param markedReply whether X labels the post "Replying to @…"; asked only
+ *   off a post page, since reading it walks the post's DOM
+ */
+export function isMainPost(postUrl: string, pageHref: string, markedReply: () => boolean): boolean {
+  const pageId = statusId(postUrlFromHref(pageHref));
+  if (pageId) return statusId(postUrl) === pageId;
+  return !markedReply();
+}
+
 function clip(text: string): string {
   const clean = text.trim();
   return clean.length > MAX_POST_CHARS ? `${clean.slice(0, MAX_POST_CHARS)}…` : clean;

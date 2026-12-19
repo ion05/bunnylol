@@ -50,7 +50,7 @@ The reverse sits under the title of a Goodreads book page: **View on Amazon** op
 from its ISBN or ASIN, and when Goodreads lists neither it becomes **Search on Amazon**, a Books
 search for the title and author.
 
-On X, every post gets a Claude button and a ChatGPT button beside Grok, Bookmark and Share. Each
+On X, every main post (not replies) gets a Claude button and a ChatGPT button beside Grok, Bookmark and Share. Each
 offers **Fact check this**, **Give me more context**, **Explain this simply**, **Show me the other
 side**, or a question you type, and opens a new claude.ai or chatgpt.com chat with the post's link,
 author and text.
