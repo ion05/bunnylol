@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ASK_ACTIONS,
   buildAskPrompt,
+  chatgptHandoff,
   chatgptUrl,
   claudeUrl,
   postUrlFromHref,
@@ -69,11 +70,19 @@ describe('buildAskPrompt', () => {
     expect(url.searchParams.get('q')).toBe(prompt);
   });
 
-  it('round-trips through the chatgpt.com URL', () => {
+  it('round-trips through the chatgpt.com URL and its prefill handoff', () => {
     const prompt = buildAskPrompt(post, at0().ask);
     const url = new URL(chatgptUrl(prompt));
     expect(url.origin + url.pathname).toBe('https://chatgpt.com/');
     expect(url.searchParams.get('q')).toBe(prompt);
+    expect(chatgptHandoff(url.href)).toBe(prompt);
+  });
+
+  it('hands off only links BunnyLol opened, so ChatGPT keeps its own q links', () => {
+    expect(chatgptHandoff('https://chatgpt.com/?q=hello')).toBeNull();
+    expect(chatgptHandoff('https://chatgpt.com/#bunnylol')).toBeNull();
+    expect(chatgptHandoff('https://evil.example/?q=hello#bunnylol')).toBeNull();
+    expect(chatgptHandoff('not a url')).toBeNull();
   });
 });
 
