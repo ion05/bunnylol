@@ -63,13 +63,14 @@ author, and draws a button. Clicking it navigates your tab to that book on
 Amazon, or to an Amazon book search for the title and author. Nothing leaves the
 browser except as that navigation.
 
-The third, `src/content/x-claude.ts`, is injected only on `x.com` and
-`twitter.com`. It draws an **Ask Claude** button on each post and reads
-nothing until you click it. When you then pick a question, it reads that one
-post's link, author and text from the page and opens a new `claude.ai` tab with
-them in the address (`claude.ai/new?q=…`). That tab, which you started, is the
-only way the post leaves the browser, and it goes to claude.ai under your own
-account. No other site is injected into.
+The third, `src/content/x-ask.ts`, is injected only on `x.com` and
+`twitter.com`. It draws an **Ask Claude** and an **Ask ChatGPT** button on each
+post and reads nothing until you click one. When you then pick a question, it
+reads that one post's link, author and text from the page and opens a new tab
+with them in the address: `claude.ai/new?q=…` for Claude, `chatgpt.com/?q=…`
+for ChatGPT. That tab, which you started, is the only way the post leaves the
+browser, and it goes to the service you picked under your own account. No other
+site is injected into.
 
 ### Shortcut suggestions (opt-in)
 

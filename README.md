@@ -22,8 +22,9 @@ It is an independent, unofficial project, inspired by an internal tool at Meta c
 Manifest V3. 93 shortcuts ship across 180 keywords, and every one of them can be renamed, re-keyed,
 moved, switched off or deleted. No runtime dependencies, no network requests of its own, and nothing
 leaves your machine. On Amazon.com book pages a content script reads the ISBN locally to offer a
-Goodreads button, and on Goodreads book pages another offers the way back to Amazon. On X, an
-**Ask Claude** button sends a post you pick to a new claude.ai chat. See [PRIVACY.md](PRIVACY.md).
+Goodreads button, and on Goodreads book pages another offers the way back to Amazon. On X,
+**Ask Claude** and **Ask ChatGPT** buttons send a post you pick to a new claude.ai or chatgpt.com
+chat. See [PRIVACY.md](PRIVACY.md).
 
 ## A look inside
 
@@ -49,9 +50,10 @@ The reverse sits under the title of a Goodreads book page: **View on Amazon** op
 from its ISBN or ASIN, and when Goodreads lists neither it becomes **Search on Amazon**, a Books
 search for the title and author.
 
-On X, every post gets a Claude button beside Grok, Bookmark and Share. It offers **Fact check
-this**, **Give me more context**, **Explain this simply**, **Show me the other side**, or a question
-you type, and opens a new claude.ai chat with the post's link, author and text.
+On X, every post gets a Claude button and a ChatGPT button beside Grok, Bookmark and Share. Each
+offers **Fact check this**, **Give me more context**, **Explain this simply**, **Show me the other
+side**, or a question you type, and opens a new claude.ai or chatgpt.com chat with the post's link,
+author and text.
 
 **Suggest shortcuts** (opt-in) looks at the sites you visit most and offers a keyword for each one
 no shortcut reaches yet: a card on the Shortcuts page, and up to three rows in the toolbar popup

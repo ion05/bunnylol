@@ -1,13 +1,15 @@
 /**
- * Ask Claude about an X post: the prompt and the claude.ai URL behind the
- * Claude button that `src/content/x-claude.ts` puts on every post.
+ * Ask Claude or ChatGPT about an X post: the prompt, and the claude.ai and
+ * chatgpt.com URLs behind the two buttons `src/content/x-ask.ts` puts on every
+ * post. Both buttons offer the same questions and send the same prompt.
  *
  * Pure: post data in, a string out. The content script reads the post off the
  * page; nothing here touches the DOM.
  *
- * Claude usually cannot open an x.com link (X answers fetchers with a login
- * wall), so the prompt carries the post's own words and author as well as the
- * link. The link is there so Claude can cite it and search around it.
+ * Neither assistant can usually open an x.com link (X answers fetchers with a
+ * login wall), so the prompt carries the post's own words and author as well
+ * as the link. The link is there so the assistant can cite it and search
+ * around it.
  */
 
 export interface XPost {
@@ -23,14 +25,14 @@ export interface XPost {
   quoted: string | null;
 }
 
-export interface ClaudeAction {
+export interface AskAction {
   id: string;
   label: string;
-  /** What is asked of Claude, ahead of the post itself. */
+  /** What is asked of the assistant, ahead of the post itself. */
   ask: string;
 }
 
-export const CLAUDE_ACTIONS: readonly ClaudeAction[] = [
+export const ASK_ACTIONS: readonly AskAction[] = [
   {
     id: 'fact-check',
     label: 'Fact check this',
@@ -54,8 +56,9 @@ export const CLAUDE_ACTIONS: readonly ClaudeAction[] = [
 ];
 
 /**
- * claude.ai/new prefills the composer from `q`. The whole prompt rides in the
- * URL, so a very long post is cut rather than risking a URL the server refuses.
+ * claude.ai/new and chatgpt.com both take the prompt from `q`. The whole prompt
+ * rides in the URL, so a very long post is cut rather than risking a URL the
+ * server refuses.
  */
 const MAX_POST_CHARS = 4000;
 
@@ -86,7 +89,7 @@ function clip(text: string): string {
 }
 
 /** The prompt for one action, or for a question the user typed. */
-export function buildClaudePrompt(post: XPost, ask: string): string {
+export function buildAskPrompt(post: XPost, ask: string): string {
   const author = [post.name, post.handle].filter(Boolean).join(' ');
   const lines = [ask.trim(), '', `Post: ${post.url}`];
   if (author) lines.push(`Author: ${author}`);
@@ -107,4 +110,9 @@ function quote(text: string): string {
 /** The claude.ai URL that opens a new chat with `prompt` in it. */
 export function claudeUrl(prompt: string): string {
   return `https://claude.ai/new?q=${encodeURIComponent(prompt)}`;
+}
+
+/** The chatgpt.com URL that opens a new chat with `prompt` in it. */
+export function chatgptUrl(prompt: string): string {
+  return `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
 }
