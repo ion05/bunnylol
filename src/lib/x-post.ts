@@ -112,7 +112,33 @@ export function claudeUrl(prompt: string): string {
   return `https://claude.ai/new?q=${encodeURIComponent(prompt)}`;
 }
 
+/**
+ * Marks a chatgpt.com link as one BunnyLol opened, for `src/content/chatgpt-prefill.ts`.
+ *
+ * ChatGPT fills the composer from `q` only while its new-chat draft is empty.
+ * The first `q` becomes that draft, so every later link opened the FIRST post
+ * again. The prefill script puts the prompt in the box itself, and only for
+ * links carrying this marker, so ChatGPT's own `q` links behave as before.
+ */
+export const CHATGPT_HANDOFF_HASH = '#bunnylol';
+
 /** The chatgpt.com URL that opens a new chat with `prompt` in it. */
 export function chatgptUrl(prompt: string): string {
-  return `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
+  return `https://chatgpt.com/?q=${encodeURIComponent(prompt)}${CHATGPT_HANDOFF_HASH}`;
+}
+
+/**
+ * The prompt a BunnyLol chatgpt.com link carries, or null for any other page,
+ * including a `q` link that BunnyLol did not open.
+ */
+export function chatgptHandoff(href: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return null;
+  }
+  if (url.hostname !== 'chatgpt.com' || url.hash !== CHATGPT_HANDOFF_HASH) return null;
+  const prompt = url.searchParams.get('q');
+  return prompt?.trim() ? prompt : null;
 }
