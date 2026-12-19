@@ -6,7 +6,14 @@
  * Isolated world, shadow DOM, textContent only (invariant 11).
  */
 
-import { ASK_ACTIONS, buildAskPrompt, chatgptUrl, claudeUrl, postUrlFromHref } from '../lib/x-post';
+import {
+  ASK_ACTIONS,
+  buildAskPrompt,
+  chatgptUrl,
+  claudeUrl,
+  isMainPost,
+  postUrlFromHref,
+} from '../lib/x-post';
 import type { XPost } from '../lib/x-post';
 
 const MENU_ID = 'bunnylol-ask-menu';
@@ -373,13 +380,27 @@ function ask(provider: Provider, post: XPost, question: string): void {
  * every post has.
  */
 function mount(article: Element): void {
+  const url = permalink(article);
+  if (!url || !isMainPost(url, location.href, () => markedReply(article))) {
+    // X is a single-page app: a post that was main on the timeline can become a
+    // reply under another post without its node being rebuilt.
+    for (const p of PROVIDERS) article.querySelector(`[${p.attr}]`)?.remove();
+    return;
+  }
   const missing = PROVIDERS.filter((p) => !article.querySelector(`[${p.attr}]`));
   if (!missing.length) return;
-  if (!permalink(article)) return;
   const groups = article.querySelectorAll('[role="group"]');
   const bar = groups[groups.length - 1];
   if (!bar || bar.closest('article') !== article) return;
   for (const provider of missing) bar.append(makeButton(article, provider));
+}
+
+/** X's "Replying to @handle" line, shown on replies in search and on profiles. */
+function markedReply(article: Element): boolean {
+  for (const div of article.querySelectorAll('div')) {
+    if (div.childElementCount < 6 && /^Replying to\b/.test(div.textContent ?? '')) return true;
+  }
+  return false;
 }
 
 function scan(): void {
