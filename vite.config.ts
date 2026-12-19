@@ -39,6 +39,11 @@ function contentScripts(): Plugin {
       file: 'x-ask.js',
       name: 'bunnylolXAsk',
     },
+    {
+      input: 'src/content/chatgpt-prefill.ts',
+      file: 'chatgpt-prefill.js',
+      name: 'bunnylolChatgptPrefill',
+    },
   ];
   return {
     name: 'bunnylol:content-scripts',

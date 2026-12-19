@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-19
+
+### Fixed
+
+- **Ask ChatGPT** opened the first post you asked about every time after that. ChatGPT fills its
+  box from the link only while its new-chat draft is empty, and the first link becomes that
+  draft. A small script on chatgpt.com (`chatgpt-prefill.js`) now puts the right prompt in the box
+  itself. It acts only on links the ChatGPT button opened, and stops as soon as you type or click.
+
 ## [1.6.0] - 2026-12-19
 
 ### Added
@@ -188,7 +197,8 @@ written against, which is why it has no link below.
   `declarativeNetRequest`, a shortcut manager (options page), a toolbar
   popup, and an omnibox keyword (`bl`).
 
-[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/ion05/bunnylol/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/ion05/bunnylol/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/ion05/bunnylol/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ion05/bunnylol/compare/v1.3.0...v1.5.0

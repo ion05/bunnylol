@@ -49,7 +49,7 @@ permission: the toolbar popup (`src/popup/popup.ts`), the omnibox keyword
 (`src/background.ts`), and the welcome tab shown once on install
 (`src/lib/install.ts`). Neither call can read a tab, only point one at a URL.
 
-There are three content scripts. The first, `src/content/amazon-goodreads.ts`, is
+There are four content scripts. The first, `src/content/amazon-goodreads.ts`, is
 injected only on `amazon.com` pages and acts only on product pages. It reads the page locally to find a labelled ISBN
 (or a JSON-LD `isbn`) and, when it finds one, draws a button. Clicking that
 button navigates your tab to Goodreads. The ISBN never leaves the browser
@@ -69,8 +69,14 @@ post and reads nothing until you click one. When you then pick a question, it
 reads that one post's link, author and text from the page and opens a new tab
 with them in the address: `claude.ai/new?q=…` for Claude, `chatgpt.com/?q=…`
 for ChatGPT. That tab, which you started, is the only way the post leaves the
-browser, and it goes to the service you picked under your own account. No other
-site is injected into.
+browser, and it goes to the service you picked under your own account.
+
+The fourth, `src/content/chatgpt-prefill.ts`, is injected only on
+`chatgpt.com`, and acts only when the page was opened by that ChatGPT button
+(its link ends in `#bunnylol`). It copies the question from the link into
+ChatGPT's message box, because ChatGPT otherwise keeps showing the first
+question it was sent that way. It reads nothing else on the page, sends
+nothing, and does not press send. No other site is injected into.
 
 ### Shortcut suggestions (opt-in)
 
