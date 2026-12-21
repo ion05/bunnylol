@@ -49,7 +49,7 @@ permission: the toolbar popup (`src/popup/popup.ts`), the omnibox keyword
 (`src/background.ts`), and the welcome tab shown once on install
 (`src/lib/install.ts`). Neither call can read a tab, only point one at a URL.
 
-There are three content scripts. The first, `src/content/amazon-goodreads.ts`, is
+There are five content scripts. The first, `src/content/amazon-goodreads.ts`, is
 injected only on `amazon.com` pages and acts only on product pages. It reads the page locally to find a labelled ISBN
 (or a JSON-LD `isbn`) and, when it finds one, draws a button. Clicking that
 button navigates your tab to Goodreads. The ISBN never leaves the browser
@@ -63,7 +63,22 @@ author, and draws a button. Clicking it navigates your tab to that book on
 Amazon, or to an Amazon book search for the title and author. Nothing leaves the
 browser except as that navigation.
 
-The third, `src/content/calendar-blur.ts`, is injected only on
+The third, `src/content/x-ask.ts`, is injected only on `x.com` and
+`twitter.com`. It draws an **Ask Claude** and an **Ask ChatGPT** button on each
+post and reads nothing until you click one. When you then pick a question, it
+reads that one post's link, author and text from the page and opens a new tab
+with them in the address: `claude.ai/new?q=…` for Claude, `chatgpt.com/?q=…`
+for ChatGPT. That tab, which you started, is the only way the post leaves the
+browser, and it goes to the service you picked under your own account.
+
+The fourth, `src/content/chatgpt-prefill.ts`, is injected only on
+`chatgpt.com`, and acts only when the page was opened by that ChatGPT button
+(its link ends in `#bunnylol`). It copies the question from the link into
+ChatGPT's message box, because ChatGPT otherwise keeps showing the first
+question it was sent that way. It reads nothing else on the page, sends
+nothing, and does not press send.
+
+The fifth, `src/content/calendar-blur.ts`, is injected only on
 `calendar.google.com`. It draws a **Blur event details** button and, while that
 is on, blurs the text of your event chips on screen, leaving the times readable.
 It reads that text only to tell a time from a title, sends nothing anywhere and

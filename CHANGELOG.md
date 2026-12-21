@@ -7,12 +7,60 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.4.0] - 2026-12-01
+## [1.7.0] - 2026-12-21
 
 ### Added
 
 - **Blur event details** on Google Calendar: a button that blurs event titles, locations and
   guests but keeps their times, for sharing a screenshot of your availability.
+
+## [1.6.2] - 2026-12-19
+
+### Changed
+
+- The **Ask Claude** and **Ask ChatGPT** buttons now sit on main posts only. On a post's own page
+  just the open post has them, not the replies under it or the thread above it; on the timeline,
+  profiles and search, posts X marks "Replying to" go without.
+
+## [1.6.1] - 2026-12-19
+
+### Fixed
+
+- **Ask ChatGPT** opened the first post you asked about every time after that. ChatGPT fills its
+  box from the link only while its new-chat draft is empty, and the first link becomes that
+  draft. A small script on chatgpt.com (`chatgpt-prefill.js`) now puts the right prompt in the box
+  itself. It acts only on links the ChatGPT button opened, and stops as soon as you type or click.
+
+## [1.6.0] - 2026-12-19
+
+### Added
+
+- **Ask ChatGPT** on X posts: a ChatGPT button (the OpenAI logo, in the page's text colour) right
+  after the Claude one, sized and spaced like X's own icons. It offers the same menu (**Fact check
+  this**, **Give me more context**, **Explain this simply**, **Show me the other side**, or your own
+  question) and opens a new chatgpt.com chat in a new tab with the post's link, author and text
+  filled in, ready to send.
+
+### Changed
+
+- The X content script is now `x-ask.js` (was `x-claude.js`), since it draws both buttons.
+
+## [1.5.1] - 2026-12-18
+
+### Fixed
+
+- **Ask Claude** on X now uses the real Claude logo, and lines up with X's own Grok, Bookmark and
+  Share icons: same icon size, same vertical centre, same spacing.
+
+## [1.5.0] - 2026-12-18
+
+### Added
+
+- **Ask Claude** on X posts: a Claude button beside Grok's (or at the end of the reply, repost and
+  like row when there is no Grok button). It opens a menu with **Fact check this**, **Give me more
+  context**, **Explain this simply** and **Show me the other side**, plus a box for your own
+  question, and starts a new claude.ai chat in a new tab with the post's link, author and text.
+  The text goes along because Claude usually cannot open an x.com link itself.
 
 ## [1.3.0] - 2026-11-28
 
@@ -164,8 +212,13 @@ written against, which is why it has no link below.
   `declarativeNetRequest`, a shortcut manager (options page), a toolbar
   popup, and an omnibox keyword (`bl`).
 
-[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.4.0...HEAD
-[1.4.0]: https://github.com/ion05/bunnylol/compare/v1.3.0...v1.4.0
+[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/ion05/bunnylol/compare/v1.6.2...v1.7.0
+[1.6.2]: https://github.com/ion05/bunnylol/compare/v1.6.1...v1.6.2
+[1.6.1]: https://github.com/ion05/bunnylol/compare/v1.6.0...v1.6.1
+[1.6.0]: https://github.com/ion05/bunnylol/compare/v1.5.1...v1.6.0
+[1.5.1]: https://github.com/ion05/bunnylol/compare/v1.5.0...v1.5.1
+[1.5.0]: https://github.com/ion05/bunnylol/compare/v1.3.0...v1.5.0
 [1.3.0]: https://github.com/ion05/bunnylol/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ion05/bunnylol/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ion05/bunnylol/releases/tag/v1.1.0

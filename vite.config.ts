@@ -35,6 +35,16 @@ function contentScripts(): Plugin {
       name: 'bunnylolGoodreadsAmazon',
     },
     {
+      input: 'src/content/x-ask.ts',
+      file: 'x-ask.js',
+      name: 'bunnylolXAsk',
+    },
+    {
+      input: 'src/content/chatgpt-prefill.ts',
+      file: 'chatgpt-prefill.js',
+      name: 'bunnylolChatgptPrefill',
+    },
+    {
       input: 'src/content/calendar-blur.ts',
       file: 'calendar-blur.js',
       name: 'bunnylolCalendarBlur',

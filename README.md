@@ -22,8 +22,9 @@ It is an independent, unofficial project, inspired by an internal tool at Meta c
 Manifest V3. 93 shortcuts ship across 180 keywords, and every one of them can be renamed, re-keyed,
 moved, switched off or deleted. No runtime dependencies, no network requests of its own, and nothing
 leaves your machine. On Amazon.com book pages a content script reads the ISBN locally to offer a
-Goodreads button, and on Goodreads book pages another offers the way back to Amazon. On Google
-Calendar a third blurs event details for a screenshot. See [PRIVACY.md](PRIVACY.md).
+Goodreads button, and on Goodreads book pages another offers the way back to Amazon. On X,
+**Ask Claude** and **Ask ChatGPT** buttons send a post you pick to a new claude.ai or chatgpt.com
+chat. On Google Calendar, another blurs event details for a screenshot. See [PRIVACY.md](PRIVACY.md).
 
 ## A look inside
 
@@ -48,6 +49,11 @@ the same book on Goodreads from its ISBN. No ISBN, no button.
 The reverse sits under the title of a Goodreads book page: **View on Amazon** opens that edition
 from its ISBN or ASIN, and when Goodreads lists neither it becomes **Search on Amazon**, a Books
 search for the title and author.
+
+On X, every main post (not replies) gets a Claude button and a ChatGPT button beside Grok, Bookmark and Share. Each
+offers **Fact check this**, **Give me more context**, **Explain this simply**, **Show me the other
+side**, or a question you type, and opens a new claude.ai or chatgpt.com chat with the post's link,
+author and text.
 
 On Google Calendar, **Blur event details** (bottom left) blurs every event's title, location and
 guests but leaves its time, colour and place on the grid, so a screenshot shares when you are busy
