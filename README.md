@@ -24,7 +24,7 @@ moved, switched off or deleted. No runtime dependencies, no network requests of 
 leaves your machine. On Amazon.com book pages a content script reads the ISBN locally to offer a
 Goodreads button, and on Goodreads book pages another offers the way back to Amazon. On X,
 **Ask Claude** and **Ask ChatGPT** buttons send a post you pick to a new claude.ai or chatgpt.com
-chat. See [PRIVACY.md](PRIVACY.md).
+chat. On Google Calendar, another blurs event details for a screenshot. See [PRIVACY.md](PRIVACY.md).
 
 ## A look inside
 
@@ -54,6 +54,10 @@ On X, every main post (not replies) gets a Claude button and a ChatGPT button be
 offers **Fact check this**, **Give me more context**, **Explain this simply**, **Show me the other
 side**, or a question you type, and opens a new claude.ai or chatgpt.com chat with the post's link,
 author and text.
+
+On Google Calendar, **Blur event details** (bottom left) blurs every event's title, location and
+guests but leaves its time, colour and place on the grid, so a screenshot shares when you are busy
+and not what with. Click it again to put the details back. It is off every time Calendar loads.
 
 **Suggest shortcuts** (opt-in) looks at the sites you visit most and offers a keyword for each one
 no shortcut reaches yet: a card on the Shortcuts page, and up to three rows in the toolbar popup

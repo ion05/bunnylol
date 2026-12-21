@@ -49,7 +49,7 @@ permission: the toolbar popup (`src/popup/popup.ts`), the omnibox keyword
 (`src/background.ts`), and the welcome tab shown once on install
 (`src/lib/install.ts`). Neither call can read a tab, only point one at a URL.
 
-There are four content scripts. The first, `src/content/amazon-goodreads.ts`, is
+There are five content scripts. The first, `src/content/amazon-goodreads.ts`, is
 injected only on `amazon.com` pages and acts only on product pages. It reads the page locally to find a labelled ISBN
 (or a JSON-LD `isbn`) and, when it finds one, draws a button. Clicking that
 button navigates your tab to Goodreads. The ISBN never leaves the browser
@@ -76,7 +76,13 @@ The fourth, `src/content/chatgpt-prefill.ts`, is injected only on
 (its link ends in `#bunnylol`). It copies the question from the link into
 ChatGPT's message box, because ChatGPT otherwise keeps showing the first
 question it was sent that way. It reads nothing else on the page, sends
-nothing, and does not press send. No other site is injected into.
+nothing, and does not press send.
+
+The fifth, `src/content/calendar-blur.ts`, is injected only on
+`calendar.google.com`. It draws a **Blur event details** button and, while that
+is on, blurs the text of your event chips on screen, leaving the times readable.
+It reads that text only to tell a time from a title, sends nothing anywhere and
+stores nothing. No other site is injected into.
 
 ### Shortcut suggestions (opt-in)
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BunnyLol",
-  "version": "1.6.2",
+  "version": "1.7.0",
   "description": "Keyword shortcuts for your address bar. Type gh facebook/react and go straight there.",
   "homepage_url": "https://github.com/ion05/bunnylol",
   "minimum_chrome_version": "123",
@@ -59,6 +59,11 @@
       "matches": ["https://chatgpt.com/*"],
       "js": ["chatgpt-prefill.js"],
       "run_at": "document_start"
+    },
+    {
+      "matches": ["https://calendar.google.com/*"],
+      "js": ["calendar-blur.js"],
+      "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
