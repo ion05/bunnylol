@@ -395,10 +395,27 @@ function mount(article: Element): void {
   for (const provider of missing) bar.append(makeButton(article, provider));
 }
 
+const REPLYING_RE = /^Replying to\b/;
+
 /** X's "Replying to @handle" line, shown on replies in search and on profiles. */
 function markedReply(article: Element): boolean {
-  for (const div of article.querySelectorAll('div')) {
-    if (div.childElementCount < 6 && /^Replying to\b/.test(div.textContent ?? '')) return true;
+  // This runs for every post on every frame X mutates, so it walks the text
+  // nodes once rather than reading `textContent` off every div: that read
+  // copies the div's whole subtree, which made the scan quadratic in nesting.
+  // A div's text starts with "Replying to" only if a text node inside it does
+  // (X renders the phrase as one string), so only the divs above such a node
+  // are asked.
+  const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!REPLYING_RE.test((node as Text).data)) continue;
+    for (
+      let div = node.parentElement?.closest('div');
+      div;
+      div = div.parentElement?.closest('div')
+    ) {
+      if (!article.contains(div)) break;
+      if (div.childElementCount < 6 && REPLYING_RE.test(div.textContent ?? '')) return true;
+    }
   }
   return false;
 }
