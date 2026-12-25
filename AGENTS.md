@@ -403,7 +403,7 @@ stubs `globalThis.chrome` and exercises the **production** path. Note that only 
 
 ## The test suite
 
-22 files, about 150 cases, under a second. It was 27 files and 1369 before a deliberate cut, and
+25 files, about 190 cases, under two seconds. It was 27 files and 1369 before a deliberate cut, and
 the size is a decision rather than an accident. The question a test has to answer is: **if this
 vanished and the code broke, would a user notice?**
 
@@ -442,6 +442,7 @@ pnpm test          # vitest
 pnpm typecheck     # tsc --noEmit
 pnpm build         # gen-icons + typecheck + vite build -> dist/
 pnpm package       # build, then release/bunnylol-<version>.zip for the Web Store
+bash scripts/check.sh  # the whole pre-PR gate: the above plus icon, invariant and version checks
 ```
 
 Load `dist/` unpacked at `chrome://extensions` with Developer mode on. Other Chromium browsers work

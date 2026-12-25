@@ -147,9 +147,10 @@ export default tseslint.config(
   },
 
   {
-    // Plain Node scripts. tsconfig has `allowJs` off, so no program covers
-    // them and the type-aware rules have nothing to read.
-    files: ['scripts/**/*.mjs'],
+    // Plain Node scripts, including the verify skill's browser driver.
+    // tsconfig has `allowJs` off, so no program covers them and the
+    // type-aware rules have nothing to read.
+    files: ['scripts/**/*.mjs', '.claude/**/*.mjs'],
     extends: [tseslint.configs.disableTypeChecked],
     languageOptions: {
       globals: {
@@ -157,6 +158,7 @@ export default tseslint.config(
         URL: 'readonly',
         console: 'readonly',
         process: 'readonly',
+        setTimeout: 'readonly',
       },
     },
   },
