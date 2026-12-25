@@ -450,7 +450,7 @@ the same way. Reload the extension after every build: editing source does not up
 extension.
 
 `pnpm build` regenerates the icons from `design/tokens.css` and the PNGs are committed, so CI runs
-`git diff --exit-code -- public/icons store` after it. `pnpm package` writes to `release/`, which is
+`git diff --exit-code -- public/icons` after it. `pnpm package` writes to `release/`, which is
 gitignored.
 
 ## Conventions

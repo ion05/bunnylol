@@ -35,8 +35,6 @@
       "Bash(git push * -f)",
       "Bash(git push * master*)",
       "Bash(git push * HEAD:master*)",
-      "Bash(gh pr merge *)",
-      "Bash(gh api *merge*)",
       "Edit(/.claude/hooks/**)",
       "Edit(/.claude/settings*.json)",
       "Edit(/scripts/check.sh)"
