@@ -16,3 +16,7 @@ Claude Code specifics:
 - Bump the version on every change that ships: `package.json`, `public/manifest.json` and a
   `CHANGELOG.md` release with its compare link. `check.sh` fails if you forget.
 - `REVIEW.md` says what a code review should look for here.
+
+## Design decisions
+
+While implementing something, keep a running list of the taste and design decisions you run into that weren't in my prompt. Output them for me at the end, along with the other options you considered for each one.
