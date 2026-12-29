@@ -26,37 +26,58 @@ const LOGO_PX = 17;
 function readPost(article: Element): XPost | null {
   const url = permalink(article);
   if (!url) return null;
+  const own = ownedBy(article);
 
-  const texts = article.querySelectorAll('[data-testid="tweetText"]');
-  const own = texts[0] ?? null;
-  // A quoted post renders its own tweetText inside a nested link card.
-  const quotedEl = texts.length > 1 ? texts[1] : null;
+  // The post's text, then a quoted post's. Before December 2026 both were
+  // [data-testid="tweetText"] in the same article; since, a quoted post is a
+  // nested <article> and texts are plain div[lang].
+  const texts = [...article.querySelectorAll('[data-testid="tweetText"], div[lang]')];
+  const ownEl = texts.find(own) ?? null;
+  const quotedEl = texts.find((el) => el !== ownEl) ?? null;
 
-  const userName = article.querySelector('[data-testid="User-Name"]');
-  let name: string | null = null;
+  const scope = article.querySelector('[data-testid="User-Name"]') ?? article;
   let handle: string | null = null;
-  if (userName) {
-    for (const span of userName.querySelectorAll('span')) {
-      const value = span.textContent?.trim() ?? '';
-      if (!handle && /^@[A-Za-z0-9_]{1,15}$/.test(value)) handle = value;
+  for (const span of scope.querySelectorAll('span')) {
+    const value = span.textContent?.trim() ?? '';
+    if (own(span) && /^@[A-Za-z0-9_]{1,15}$/.test(value)) {
+      handle = value;
+      break;
     }
-    name = userName.querySelector('a span')?.textContent?.trim() || null;
+  }
+  // The display name is the first non-empty link to the author's profile (the avatar's is empty).
+  let name: string | null = null;
+  if (handle) {
+    for (const link of scope.querySelectorAll(`a[href="/${handle.slice(1)}"]`)) {
+      const value = link.textContent?.trim() ?? '';
+      if (own(link) && value && value !== handle) {
+        name = value;
+        break;
+      }
+    }
   }
 
   return {
     url,
     handle,
     name,
-    text: innerText(own),
+    // A long post's own text sits in a span beside X's "Show more" button.
+    text: innerText(ownEl?.querySelector('[id$="-text"]') ?? ownEl),
     quoted: quotedEl ? innerText(quotedEl) : null,
   };
 }
 
+/** True for elements of this post itself, not of a post it quotes (a nested article). */
+function ownedBy(article: Element): (el: Element) => boolean {
+  return (el) => el.closest('article') === article;
+}
+
 /** The post's own permalink: the link around its timestamp. */
 function permalink(article: Element): string | null {
-  for (const time of article.querySelectorAll('time')) {
-    const link = time.closest('a');
-    const url = link ? postUrlFromHref(link.getAttribute('href') ?? '') : null;
+  // <time> inside the link before December 2026; a link whose id ends in -time since.
+  for (const el of article.querySelectorAll('time, a[id$="-time"]')) {
+    const link = el.closest('a');
+    if (!link || !ownedBy(article)(link)) continue;
+    const url = postUrlFromHref(link.getAttribute('href') ?? '');
     if (url) return url;
   }
   // The open post on a /status/ page has no linked timestamp in some layouts.
@@ -389,9 +410,10 @@ function mount(article: Element): void {
   }
   const missing = PROVIDERS.filter((p) => !article.querySelector(`[${p.attr}]`));
   if (!missing.length) return;
-  const groups = article.querySelectorAll('[role="group"]');
+  // The last group of the post's own: a video player can be a group too, above it.
+  const groups = [...article.querySelectorAll('[role="group"]')].filter(ownedBy(article));
   const bar = groups[groups.length - 1];
-  if (!bar || bar.closest('article') !== article) return;
+  if (!bar) return;
   for (const provider of missing) bar.append(makeButton(article, provider));
 }
 
@@ -421,8 +443,10 @@ function markedReply(article: Element): boolean {
 }
 
 function scan(): void {
-  for (const article of document.querySelectorAll('article[data-testid="tweet"]')) {
-    mount(article);
+  // Every post is an <article>; a quoted post is one nested inside it (since December 2026),
+  // and gets no buttons of its own.
+  for (const article of document.querySelectorAll('article')) {
+    if (!article.parentElement?.closest('article')) mount(article);
   }
 }
 

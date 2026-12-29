@@ -274,6 +274,14 @@ uncovered before the cut.
     edit whose category names no section loses the category, not the command" and "files a shortcut
     under \"custom\" when the STORED blob lost the section").
 
+18. **A content script is tested against the site's real markup, never a mock written from
+    memory.** In December 2026 X rebuilt its web app: no `data-testid`, no `<time>`, quoted posts
+    as nested `<article>`s. `x-ask.ts` found no posts, the Claude and ChatGPT buttons vanished, and
+    every test stayed green because none had ever seen X's page. Each layout a content script
+    supports keeps a saved copy of the real page (names and text replaced) in `tests/fixtures`,
+    and a test that loads the script over it and checks the button appears. When a site changes,
+    save the new page first, watch the test fail, then fix. Guarded by `tests/x-ask-dom.test.ts`.
+
 ## Smaller rules, easy to undo by accident
 
 These are not invariants, since no bug shipped from them. But each is a decision with a reason, and
