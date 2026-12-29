@@ -25,3 +25,6 @@ go.html
 # rewrites that to _emphasis_ and reflows paragraphs, which is churn on text no
 # formatter can improve. The wrap width is a review convention, not a build rule.
 *.md
+
+# Saved copies of real site markup, kept as captured.
+tests/fixtures/

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.3] - 2026-12-29
+
+### Fixed
+
+- The **Ask Claude** and **Ask ChatGPT** buttons are back on X. X rebuilt its web app and the
+  buttons no longer found any posts. They now read both X's new page and its old one.
+
 ## [1.7.2] - 2026-12-25
 
 ### Changed
@@ -228,7 +235,8 @@ written against, which is why it has no link below.
   `declarativeNetRequest`, a shortcut manager (options page), a toolbar
   popup, and an omnibox keyword (`bl`).
 
-[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.7.2...HEAD
+[Unreleased]: https://github.com/ion05/bunnylol/compare/v1.7.3...HEAD
+[1.7.3]: https://github.com/ion05/bunnylol/compare/v1.7.2...v1.7.3
 [1.7.2]: https://github.com/ion05/bunnylol/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/ion05/bunnylol/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/ion05/bunnylol/compare/v1.6.2...v1.7.0
