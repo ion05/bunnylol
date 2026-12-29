@@ -448,7 +448,8 @@ ChatGPT's prefill link. It clicks the X buttons and reads the prompt they open. 
 PASS, FAIL (the page loaded properly and the button is missing or broken, exit 1) or COULDN'T CHECK
 (bot check, login wall, error or half-loaded page, never counted as a pass; exit 2 when it is X).
 On FAIL it saves the page's HTML and a screenshot, which is the start of the next fixture. A
-scheduled cloud task runs it every day against `master` and alerts Aayan only on FAIL or a blind X.
+scheduled cloud task runs it every 5 days (the 1st, 6th, 11th, 16th, 21st and 26th of each month)
+against `master` and alerts Aayan only on FAIL or a blind X.
 
 It exists because the unit tests run the content scripts over saved copies of a site, so they
 cannot see the site change. X's December 2026 redesign (no `data-testid`, no `<time>`, quotes as
