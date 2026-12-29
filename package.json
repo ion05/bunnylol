@@ -35,7 +35,8 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "live-check": "pnpm build && node scripts/live-check.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
