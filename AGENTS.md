@@ -432,6 +432,27 @@ An invariant above keeps ONE test, and the comment saying which bug it guards st
 comment is why the test is worth its line. Adding a test is welcome when it answers the question at
 the top of this section. Adding one per branch is not.
 
+### The live check, and the rule for content scripts
+
+`pnpm live-check` (`scripts/live-check.mjs`) loads the built extension into headless Chromium and
+opens the real sites, signed out: an X post and an X profile, a Goodreads book, an Amazon book and
+ChatGPT's prefill link. It clicks the X buttons and reads the prompt they open. Every check ends as
+PASS, FAIL (the page loaded properly and the button is missing or broken, exit 1) or COULDN'T CHECK
+(bot check, login wall, error or half-loaded page, never counted as a pass; exit 2 when it is X).
+On FAIL it saves the page's HTML and a screenshot, which is the start of the next fixture. A
+scheduled cloud task runs it every day against `master` and alerts Aayan only on FAIL or a blind X.
+
+It exists because the unit tests run the content scripts over saved copies of a site, so they
+cannot see the site change. X's December 2026 redesign (no `data-testid`, no `<time>`, quotes as
+nested articles) removed the Ask buttons for days before anyone noticed; this check fails on 1.7.2
+and passes on 1.7.3 against that layout. Known gaps: Amazon shows the container a bot check,
+ChatGPT shows a sign-in wall, Google Calendar needs an account, and signed-in X can differ from
+signed-out X.
+
+When a content script breaks because a site changed: fix it, save the new markup as a fixture test
+(as `tests/x-ask-dom.test.ts` does), and make sure `live-check.mjs` would have caught it. A new
+content script, or a new site for an old one, gets a live-check entry in the same PR.
+
 ## Commands
 
 ```bash
@@ -443,6 +464,7 @@ pnpm typecheck     # tsc --noEmit
 pnpm build         # gen-icons + typecheck + vite build -> dist/
 pnpm package       # build, then release/bunnylol-<version>.zip for the Web Store
 bash scripts/check.sh  # the whole pre-PR gate: the above plus icon, invariant and version checks
+pnpm live-check    # build, then check the buttons on the real sites (network; see the test suite)
 ```
 
 Load `dist/` unpacked at `chrome://extensions` with Developer mode on. Other Chromium browsers work
